@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SurakshaNet Police</string>
+    <string name="title_activity_main">SurakshaNet Police</string>
+    <string name="package_name">com.surakshanet.police</string>
+    <string name="custom_url_scheme">com.surakshanet.police</string>
+    <string name="capacitor_background_geolocation_notification_channel_name">SurakshaNet Live Duty</string>
+    <string name="capacitor_background_geolocation_notification_icon">drawable/ic_stat_suraksha</string>
+    <string name="capacitor_background_geolocation_notification_color">#2563EB</string>
+</resources>

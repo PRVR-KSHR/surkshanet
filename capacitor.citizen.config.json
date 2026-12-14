@@ -1,0 +1,20 @@
+{
+  "appId": "com.surakshanet.citizen",
+  "appName": "SurakshaNet Citizen",
+  "webDir": "dist-citizen",
+  "android": {
+    "path": "android-citizen",
+    "allowMixedContent": true,
+    "useLegacyBridge": true
+  },
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_suraksha",
+      "iconColor": "#E11D48"
+    }
+  }
+}

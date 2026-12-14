@@ -1,0 +1,37 @@
+[
+  {
+    "policeId": "BR-POL-101",
+    "defaultName": "Inspector Vikram Singh",
+    "rank": "Inspector",
+    "unit": "Patrol Alpha-1",
+    "active": true
+  },
+  {
+    "policeId": "BR-POL-102",
+    "defaultName": "SI Priya Kumari",
+    "rank": "Sub-Inspector",
+    "unit": "Patrol Bravo-2",
+    "active": true
+  },
+  {
+    "policeId": "BR-POL-103",
+    "defaultName": "ASI Rajesh Paswan",
+    "rank": "Asst. Sub-Inspector",
+    "unit": "Patrol Charlie-3",
+    "active": true
+  },
+  {
+    "policeId": "BR-POL-104",
+    "defaultName": "Constable Anjali Verma",
+    "rank": "Constable (Spare)",
+    "unit": "Patrol Delta-4",
+    "active": true
+  },
+  {
+    "policeId": "BR-POL-105",
+    "defaultName": "HC Manoj Tiwari",
+    "rank": "Head Constable (Spare)",
+    "unit": "Patrol Echo-5",
+    "active": true
+  }
+]

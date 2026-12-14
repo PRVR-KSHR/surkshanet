@@ -1,0 +1,21 @@
+{
+  "appId": "com.surakshanet.police",
+  "appName": "SurakshaNet Police",
+  "webDir": "dist-police",
+  "android": {
+    "path": "android-police",
+    "allowMixedContent": true,
+    "useLegacyBridge": true
+  },
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_suraksha",
+      "iconColor": "#2563EB",
+      "sound": "siren.wav"
+    }
+  }
+}

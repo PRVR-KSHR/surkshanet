@@ -1,0 +1,121 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-obsidian: #080c15;
+  --surface-panel: #0f172a;
+  --accent-sos: #e11d48;
+  --accent-police: #2563eb;
+  --accent-safe: #10b981;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overscroll-behavior-y: contain;
+}
+
+/* Prevent accidental mobile long-press callout on hold-to-SOS button */
+.no-touch-callout {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: none;
+}
+
+/* Dark control-room map tile filter that keeps labels legible */
+.sn-map-dark .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(92%) saturate(85%);
+}
+
+.sn-map-dark .leaflet-container {
+  background: #060913;
+}
+
+.leaflet-container {
+  font-family: 'IBM Plex Sans', 'Noto Sans Devanagari', sans-serif;
+}
+
+/* Custom Leaflet marker wrappers */
+.sn-div-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Pulsing radar rings for active SOS markers */
+.sn-sos-beacon {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sn-sos-ring {
+  position: absolute;
+  inset: -14px;
+  border-radius: 9999px;
+  border: 3px solid rgba(225, 29, 72, 0.85);
+  background: rgba(225, 29, 72, 0.22);
+  animation: snRadar 1.6s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+  pointer-events: none;
+}
+
+.sn-sos-ring-delay {
+  animation-delay: 0.75s;
+}
+
+.sn-sos-ring-accepted {
+  border-color: rgba(245, 158, 11, 0.85);
+  background: rgba(245, 158, 11, 0.18);
+}
+
+.sn-citizen-pulse {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sn-citizen-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 9999px;
+  background: rgba(14, 165, 233, 0.32);
+  animation: snRadar 2s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes snRadar {
+  0% {
+    transform: scale(0.45);
+    opacity: 0.95;
+  }
+  85%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+/* Clean custom scrollbar for control-room panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.4);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.5);
+  border-radius: 9999px;
+}
