@@ -300,18 +300,22 @@ SurakshaNet includes server-enforced safeguards designed to stop suspects from t
 
 ---
 
-## Vercel Deployment (Frontend + Remote Node Backend)
+## Vercel + Persistent Backend Deployment (Zero-Prompt Production Flow)
 
 Because Vercel hosts serverless functions rather than persistent Socket.IO WebSocket servers with 1-second background broadcast intervals and local disk JSON files:
 
-1. **Deploy the Frontend on Vercel:**
+1. **Deploy the Node Backend (`server/index.js`) via Render Blueprint (or Docker):**
+   - Go to [Render](https://dashboard.render.com) -> **New +** -> **Blueprint** (or **Web Service**) -> select `PRVR-KSHR/surkshanet`.
+   - [render.yaml](render.yaml) automatically sets `buildCommand: npm install && npm run build`, `startCommand: npm start`, `healthCheckPath: /api/health`, `DEMO_MODE=false`, and `CONTROL_ROOM_KEY=CTRL-112` *(change `CONTROL_ROOM_KEY` before real use)*.
+   - Copy `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY` from your local `.env` into Render Environment Variables (so Web Push works).
+   - *(Alternatively use [Dockerfile](Dockerfile) on Railway, Koyeb, or Fly.io.)*
+   - Copy the deployed backend URL (e.g. `https://surakshanet-api.onrender.com`).
+2. **Link the Vercel Frontend (`VITE_SERVER_URL`) so there is NO setup prompt:**
    - [vercel.json](vercel.json) configures Vite (`npm run build` -> `dist/`) and SPA route rewrites (`/citizen`, `/police`, `/dashboard`, `/demo`).
-   - Connect this GitHub repository to Vercel (Framework Preset: **Vite**).
-2. **Run the Real-Time Backend (`server/index.js`) on a Persistent Node Host:**
-   - Either run `starter.bat` / `npm start` on your laptop (`cloudflared` HTTPS tunnel), **or** deploy `npm start` on a persistent Node host (e.g., Render, Railway, Fly.io, Koyeb, or a VPS) with your `.env` keys (`VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `CONTROL_ROOM_KEY`, `DEMO_MODE=false`).
-3. **Connect the Vercel Frontend to Your Backend:**
-   - **Option A (Recommended):** Set **`VITE_SERVER_URL`** = `https://your-node-backend-url` in **Vercel Project Settings -> Environment Variables**, then redeploy.
-   - **Option B (Dynamic / Quick Tunnel):** Open `https://your-app.vercel.app/?server=https://your-tunnel.trycloudflare.com`, or enter the backend URL on the in-app **Server Connection** prompt shown when no same-origin backend is present.
+   - In **Vercel Project -> Settings -> Environment Variables**, add:
+     - `VITE_SERVER_URL` = `https://surakshanet-api.onrender.com` *(your backend URL with no trailing slash)*
+   - Click **Deployments -> Redeploy** on Vercel.
+   - *(Fallback without env var: you can also open `https://your-app.vercel.app/?server=https://your-backend-url` or enter it on the Server Connection screen.)*
 
 
 

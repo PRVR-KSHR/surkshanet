@@ -69,6 +69,7 @@ function verifyCitizenToken(phone, token) {
 }
 
 const app = express();
+app.set('trust proxy', 1);
 const httpServer = http.createServer(app);
 const io = new SocketIOServer(httpServer, {
   cors: {

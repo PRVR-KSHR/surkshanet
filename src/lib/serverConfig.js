@@ -135,7 +135,7 @@ export async function testServerConnection(rawUrl) {
   }
 
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 6000);
+  const timeout = setTimeout(() => controller.abort(), 15000);
   const start = performance.now();
 
   try {
@@ -163,7 +163,7 @@ export async function testServerConnection(rawUrl) {
   } catch (err) {
     const msg =
       err?.name === 'AbortError'
-        ? 'Connection timed out after 6s. Check IP, Wi-Fi/hotspot, and firewall port 3000.'
+        ? 'Connection timed out after 15s (check IP/URL or wait for server wake-up).'
         : err?.message || 'Unable to reach server.';
     return { ok: false, url: normalized, error: msg };
   } finally {

@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: surakshanet-api
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DEMO_MODE
+        value: "false"
+      - key: CONTROL_ROOM_KEY
+        value: CTRL-112
+      - key: RADIUS_KM
+        value: "5"
+      - key: CITIZEN_ALERT_RADIUS_KM
+        value: "5"
+      - key: POLICE_SPEED_KMH
+        value: "25"
+      - key: OFFICER_TIMEOUT_MS
+        value: "15000"
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: VAPID_SUBJECT
+        value: mailto:demo@surakshanet.local
