@@ -306,7 +306,7 @@ Because Vercel hosts serverless functions rather than persistent Socket.IO WebSo
 
 1. **Deploy the Node Backend (`server/index.js`) via Render Blueprint (or Docker):**
    - Go to [Render](https://dashboard.render.com) -> **New +** -> **Blueprint** (or **Web Service**) -> select `PRVR-KSHR/surkshanet`.
-   - [render.yaml](render.yaml) automatically sets `buildCommand: npm install && npm run build`, `startCommand: npm start`, `healthCheckPath: /api/health`, `DEMO_MODE=false`, and `CONTROL_ROOM_KEY=CTRL-112` *(change `CONTROL_ROOM_KEY` before real use)*.
+   - [render.yaml](render.yaml) automatically sets `buildCommand: npm install --include=dev && npm run build`, `startCommand: npm start`, `healthCheckPath: /api/health`, `DEMO_MODE=false`, and `CONTROL_ROOM_KEY=CTRL-112` *(change `CONTROL_ROOM_KEY` before real use)*.
    - Copy `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY` from your local `.env` into Render Environment Variables (so Web Push works).
    - *(Alternatively use [Dockerfile](Dockerfile) on Railway, Koyeb, or Fly.io.)*
    - Copy the deployed backend URL (e.g. `https://surakshanet-api.onrender.com`).
